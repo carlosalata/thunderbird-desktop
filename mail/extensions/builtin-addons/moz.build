@@ -4,6 +4,11 @@
 
 JAR_MANIFESTS += ["jar.mn"]
 
+# Local AI assistant (Ollama) for mail, calendar and meetings.
+DIRS += [
+    "ai-assistant",
+]
+
 if not CONFIG["MOZ_ENTERPRISE"]:
     DIRS += [
         "thundermail",

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <title>Assistente AI</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="chat.css">
+    <script type="module" src="chat.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/agent.svg" alt="" width="22" height="22">
+        <strong>Assistente AI</strong>
+        <span class="status" id="status"><span class="dot" id="status-dot"></span> <span id="status-text">verifica…</span></span>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="btn-calendar" title="Apri il calendario di Thunderbird">📅 Calendario</button>
+        <button class="ghost" id="btn-new" title="Inizia una nuova conversazione">＋ Nuova chat</button>
+        <button class="ghost" id="btn-options" title="Impostazioni">⚙</button>
+      </div>
+    </header>
+
+    <main id="scroll">
+      <section id="welcome" class="welcome">
+        <h1>Ciao! Come posso aiutarti?</h1>
+        <p class="muted">Tutto gira in locale sul tuo computer: le tue email non vengono inviate a nessun servizio esterno.</p>
+        <div class="chips">
+          <button class="chip" data-prompt="Fammi il briefing di oggi: email non lette importanti e impegni di oggi e domani.">☀️ Briefing di oggi</button>
+          <button class="chip" data-prompt="Quali email non lette richiedono una mia risposta? Ordinale per priorità.">✉️ A cosa devo rispondere?</button>
+          <button class="chip" data-prompt="Che impegni ho questa settimana?">📅 Impegni della settimana</button>
+          <button class="chip" data-prompt="Trova due slot liberi di un'ora nei prossimi giorni lavorativi.">🕐 Trova uno slot libero</button>
+          <button class="chip" data-prompt="Riassumi l'email che ho aperto e dimmi cosa devo fare.">📝 Riassumi l'email aperta</button>
+          <button class="chip" data-prompt="Leggi l'email che ho aperto e prepara una bozza di risposta.">↩️ Rispondi all'email aperta</button>
+        </div>
+      </section>
+      <div id="messages"></div>
+    </main>
+
+    <footer class="composer">
+      <textarea id="input" rows="1" placeholder="Chiedi qualcosa… es. «Fissa una call con Marco giovedì pomeriggio»"></textarea>
+      <button class="primary" id="btn-send" title="Invia (Invio)">Invia</button>
+      <button id="btn-stop" hidden title="Interrompi">■ Stop</button>
+    </footer>
+  </body>
+</html>

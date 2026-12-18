@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <title>Assistente AI — Impostazioni</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <img src="../icons/agent.svg" alt="" width="36" height="36">
+        <div>
+          <h1>Assistente AI Locale</h1>
+          <p class="muted">Agente AI per email, calendario e riunioni. Il modello gira sul tuo computer con Ollama.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Modello locale (Ollama)</h2>
+        <div class="grid">
+          <label>Indirizzo Ollama <input id="ollamaUrl" placeholder="http://127.0.0.1:11434"></label>
+          <label>Stato <span id="conn" class="conn"><span class="dot"></span> <span>—</span></span></label>
+          <label>Modello agente (deve supportare gli strumenti)
+            <select id="model"></select>
+          </label>
+          <label>Modello veloce (smistamento posta in arrivo)
+            <select id="fastModel"></select>
+          </label>
+          <label>Contesto (token) <input id="numCtx" type="number" min="2048" step="1024"></label>
+          <label>Creatività (temperatura) <input id="temperature" type="number" min="0" max="1.5" step="0.1"></label>
+        </div>
+        <div class="row">
+          <button id="btn-test">Verifica connessione</button>
+          <label class="check"><input type="checkbox" id="think"> Ragionamento esteso ("thinking": più lento, a volte più preciso)</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Tu e le tue abitudini</h2>
+        <div class="grid">
+          <label>Il tuo nome (per firme e risposte) <input id="userName" placeholder="es. Mario Rossi"></label>
+          <label>Lingua delle risposte <input id="language"></label>
+          <label>Inizio giornata lavorativa <input id="workdayStart" type="time"></label>
+          <label>Fine giornata lavorativa <input id="workdayEnd" type="time"></label>
+          <label>Durata predefinita riunioni (min) <input id="defaultMeetingMinutes" type="number" min="5" step="5"></label>
+          <label>Promemoria eventi (min prima, 0 = nessuno) <input id="reminderMinutes" type="number" min="0" step="5"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Calendario e sincronizzazione</h2>
+        <label>Calendario in cui l'agente crea gli eventi
+          <select id="defaultCalendarId"></select>
+        </label>
+        <p class="muted" id="cal-hint"></p>
+        <details>
+          <summary><strong>Sincronizzare con Google Calendar (e quindi con lo smartphone)</strong></summary>
+          <ol>
+            <li>In Thunderbird apri <b>Calendario</b> → nella colonna di sinistra clicca <b>＋ Nuovo calendario</b>.</li>
+            <li>Scegli <b>Sulla rete</b> → inserisci il tuo indirizzo Gmail come nome utente, lascia vuoto il campo URL → <b>Trova calendari</b>.</li>
+            <li>Accedi con Google nella finestra che si apre (OAuth, nessuna password salvata nell'estensione) e seleziona i calendari da sincronizzare.</li>
+            <li>Torna qui e scegli il calendario Google come <b>calendario dell'agente</b> (sopra). Premi «Aggiorna elenco» se non compare.</li>
+            <li>Sul telefono usa l'app <b>Google Calendar</b> (Android/iPhone) con lo stesso account: gli eventi creati dall'agente compaiono in pochi minuti, e quelli creati sul telefono sono visibili all'agente.</li>
+          </ol>
+          <p class="muted">Thunderbird sincronizza i calendari CalDAV ogni 30 minuti per impostazione predefinita: puoi ridurre l'intervallo nelle proprietà del calendario (clic destro → Proprietà → «Aggiorna calendario ogni…»).</p>
+        </details>
+        <details>
+          <summary><strong>Alternativa senza Google (massima privacy)</strong></summary>
+          <ol>
+            <li>Usa un server CalDAV tuo (es. <b>Nextcloud</b> o <b>Radicale</b>, anche su un mini PC di casa) e aggiungilo in Thunderbird con «Sulla rete» indicando l'URL del server.</li>
+            <li>Su Android installa <b>DAVx⁵</b> e collega lo stesso server: i calendari compaiono nell'app calendario del telefono. Su iPhone: Impostazioni → Calendario → Account → Aggiungi account → Altro → <b>Account CalDAV</b>.</li>
+          </ol>
+        </details>
+        <button id="btn-refresh-cal">Aggiorna elenco calendari</button>
+      </section>
+
+      <section class="card">
+        <h2>4. Automatismi e sicurezza</h2>
+        <label class="check"><input type="checkbox" id="confirmActions"> Chiedi conferma prima di creare/eliminare eventi o spostare/archiviare email <span class="muted">(consigliato)</span></label>
+        <label class="check"><input type="checkbox" id="autoTriage"> Smista automaticamente la posta in arrivo: etichette «AI: Urgente», «AI: Da rispondere», «AI: Riunione», «AI: Newsletter»…</label>
+        <label class="check"><input type="checkbox" id="notifyUrgent"> Notifica quando arriva un'email urgente</label>
+        <p class="muted">L'agente non invia mai email da solo: prepara bozze che rivedi e invii tu. Non elimina email.</p>
+      </section>
+
+      <div class="savebar">
+        <span id="saved" class="muted"></span>
+        <button class="primary" id="btn-save">Salva impostazioni</button>
+        <button id="btn-open-chat">Apri l'assistente</button>
+      </div>
+    </div>
+  </body>
+</html>

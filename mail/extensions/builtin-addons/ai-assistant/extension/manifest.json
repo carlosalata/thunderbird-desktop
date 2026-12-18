@@ -1,0 +1,84 @@
+{
+  "manifest_version": 2,
+  "name": "Assistente AI",
+  "description": "Assistente AI integrato in Thunderbird: gira in locale con Ollama e gestisce email, calendario e riunioni.",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-assistant@thunderbird.local",
+      "strict_min_version": "162.0"
+    }
+  },
+  "icons": {
+    "32": "icons/agent.svg",
+    "64": "icons/agent.svg"
+  },
+  "background": {
+    "page": "background/background.html"
+  },
+  "permissions": [
+    "accountsRead",
+    "accountsFolders",
+    "addressBooks",
+    "compose",
+    "menus",
+    "messagesRead",
+    "messagesUpdate",
+    "messagesModify",
+    "messagesMove",
+    "messagesTags",
+    "messagesTagsList",
+    "notifications",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "browser_action": {
+    "default_title": "Assistente AI",
+    "default_icon": "icons/agent.svg",
+    "default_label": "Assistente AI"
+  },
+  "message_display_action": {
+    "default_title": "Assistente AI per questa email",
+    "default_icon": "icons/agent.svg",
+    "default_label": "AI",
+    "default_popup": "ui/message-popup.html"
+  },
+  "compose_action": {
+    "default_title": "Migliora il testo con l'AI",
+    "default_icon": "icons/agent.svg",
+    "default_label": "AI",
+    "default_popup": "ui/compose-popup.html"
+  },
+  "options_ui": {
+    "page": "ui/options.html",
+    "open_in_tab": true
+  },
+  "experiment_apis": {
+    "aiCalendar": {
+      "schema": "experiments/calendar/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "aiCalendar"
+          ]
+        ],
+        "script": "experiments/calendar/implementation.js"
+      }
+    }
+  },
+  "author": "Thunderbird (fork con Assistente AI)",
+  "commands": {
+    "open-assistant": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Apri l'Assistente AI"
+    }
+  }
+}

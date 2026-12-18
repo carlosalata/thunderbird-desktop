@@ -1,0 +1,81 @@
+[
+  {
+    "namespace": "aiCalendar",
+    "description": "Accesso privilegiato al calendario di Thunderbird (Lightning) per l'Assistente AI locale.",
+    "functions": [
+      {
+        "name": "getCalendars",
+        "type": "function",
+        "async": true,
+        "description": "Elenca i calendari configurati in Thunderbird.",
+        "parameters": []
+      },
+      {
+        "name": "getEvents",
+        "type": "function",
+        "async": true,
+        "description": "Restituisce gli eventi (ricorrenze espanse) nell'intervallo indicato.",
+        "parameters": [
+          { "name": "rangeStart", "type": "string" },
+          { "name": "rangeEnd", "type": "string" },
+          {
+            "name": "calendarIds",
+            "type": "array",
+            "items": { "type": "string" },
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "createEvent",
+        "type": "function",
+        "async": true,
+        "description": "Crea direttamente un evento (senza inviare inviti).",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "object",
+            "additionalProperties": { "type": "any" }
+          }
+        ]
+      },
+      {
+        "name": "openEventEditor",
+        "type": "function",
+        "async": true,
+        "description": "Apre l'editor eventi di Thunderbird precompilato; l'utente salva e Thunderbird invia gli inviti.",
+        "parameters": [
+          {
+            "name": "props",
+            "type": "object",
+            "additionalProperties": { "type": "any" }
+          }
+        ]
+      },
+      {
+        "name": "deleteEvent",
+        "type": "function",
+        "async": true,
+        "description": "Elimina un evento.",
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "eventId", "type": "string" }
+        ]
+      },
+      {
+        "name": "parseICS",
+        "type": "function",
+        "async": true,
+        "description": "Analizza un testo iCalendar (es. un invito ricevuto via email).",
+        "parameters": [{ "name": "icsText", "type": "string" }]
+      },
+      {
+        "name": "openCalendarTab",
+        "type": "function",
+        "async": true,
+        "description": "Apre la scheda Calendario di Thunderbird.",
+        "parameters": []
+      }
+    ]
+  }
+]

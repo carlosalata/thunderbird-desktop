@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="compose-popup.js"></script>
+  </head>
+  <body>
+    <div class="popup">
+      <div class="head">
+        <div class="subject">Migliora il testo con l'AI</div>
+        <div class="from muted">Modifica solo il testo che hai scritto: firma e messaggio citato restano invariati.</div>
+      </div>
+
+      <section class="card">
+        <div class="modes">
+          <button data-mode="migliora">✨ Migliora</button>
+          <button data-mode="correggi">✔️ Correggi errori</button>
+          <button data-mode="formale">🎩 Più formale</button>
+          <button data-mode="informale">🙂 Più cordiale</button>
+          <button data-mode="breve">✂️ Più breve</button>
+          <button data-mode="espandi">📝 Da appunti a email</button>
+          <button data-mode="inglese">🇬🇧 Traduci in inglese</button>
+          <button data-mode="italiano">🇮🇹 Traduci in italiano</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="instr" placeholder="Oppure scrivi un'istruzione…">
+          <button id="btn-custom">Vai</button>
+        </div>
+      </section>
+
+      <section class="card" id="result-card" hidden>
+        <div class="card-title">Proposta</div>
+        <div id="status" class="muted"></div>
+        <textarea id="result" rows="12" hidden></textarea>
+        <div class="row" id="result-actions" hidden style="margin-top:6px">
+          <button class="primary" id="btn-apply">Sostituisci nel messaggio</button>
+          <button id="btn-cancel">Annulla</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

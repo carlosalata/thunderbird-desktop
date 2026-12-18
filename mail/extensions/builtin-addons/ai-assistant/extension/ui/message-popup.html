@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="message-popup.js"></script>
+  </head>
+  <body>
+    <div class="popup">
+      <div class="head">
+        <div class="subject" id="subject">…</div>
+        <div class="from muted" id="from"></div>
+      </div>
+
+      <section class="card" id="summary-card">
+        <div class="card-title">Riassunto <span class="badge" id="priority" hidden></span></div>
+        <div id="summary" class="md"><span class="spinner"></span> <span class="muted">analizzo l'email…</span></div>
+      </section>
+
+      <div class="row">
+        <button id="btn-reply">↩️ Bozza di risposta</button>
+        <button id="btn-events">📅 Appuntamenti</button>
+        <button id="btn-chat">💬 Apri in chat</button>
+      </div>
+
+      <section class="card" id="reply-card" hidden>
+        <div class="card-title">Bozza di risposta</div>
+        <div class="row">
+          <input id="reply-instr" placeholder="Istruzioni (es. accetta e proponi martedì)">
+          <button id="btn-reply-gen">Genera</button>
+        </div>
+        <div id="reply-status" class="muted"></div>
+        <textarea id="reply-text" rows="9" hidden></textarea>
+        <div class="row" id="reply-actions" hidden>
+          <button class="primary" id="btn-draft">Apri come risposta</button>
+          <button id="btn-draft-all">Rispondi a tutti</button>
+        </div>
+      </section>
+
+      <section class="card" id="events-card" hidden>
+        <div class="card-title">Appuntamenti trovati</div>
+        <div id="events"></div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <input id="ask" placeholder="Chiedi qualcosa su questa email…">
+          <button id="btn-ask">Chiedi</button>
+        </div>
+        <div id="answer" class="md"></div>
+      </section>
+    </div>
+  </body>
+</html>
